@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Divine Public School</title>
+  <!-- Internal CSS for styling -->
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f9ff;
+      color: #222;
+      min-height: 100vh;
+    }
+    header {
+      background: #1565c0;
+      color: #fff;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    .school-name {
+      font-size: 2rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 1px;
+    }
+    .school-location {
+      font-size: 1.05rem;
+      margin-bottom: 7px;
+      color: #d0e5ff;
+      font-weight: 500;
+    }
+    nav {
+      margin-top: 10px;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    nav ul li a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.04rem;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: background 0.2s;
+    }
+    nav ul li a:hover,
+    nav ul li a.active-nav {
+      background: #2980e5;
+    }
+    section {
+      padding: 50px 0 40px 0;
+      border-bottom: 1px solid #e2ebf7;
+    }
+    #home {
+      text-align: center;
+      background: linear-gradient(90deg, #e3f0fa 60%, #fff 100%);
+    }
+    #home h2 {
+      margin-bottom: 16px;
+      font-size: 2rem;
+      color: #1565c0;
+    }
+    #home p {
+      font-size: 1.2rem;
+      margin-bottom: 24px;
+    }
+    .banner-img {
+      max-width: 90%;
+      width: 400px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(21,101,192,0.08);
+    }
+    .welcome-btn {
+      padding: 10px 22px;
+      background: #1565c0;
+      color: #fff;
+      border: none;
+      font-size: 1em;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background 0.25s, transform 0.1s;
+      margin-top: 18px;
+    }
+    .welcome-btn:hover {
+      background: #2980e5;
+      transform: translateY(-2px) scale(1.03);
+    }
+    .welcome-message {
+      color: #1976d2;
+      font-weight: bold;
+      margin-top: 18px;
+      font-size: 1.18em;
+      min-height: 22px;
+    }
+    #about h2 { color: #1565c0; margin-bottom: 12px; }
+    #about p  { font-size: 1.08rem; margin-bottom: 8px; }
+    #courses h2 { color: #1565c0; margin-bottom: 16px;}
+    .courses-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+      margin: 32px 0 0 0;
+    }
+    .course-card {
+      background: #fff;
+      border: 1px solid #ccdffc;
+      border-radius: 8px;
+      padding: 22px 16px;
+      box-shadow: 0 2px 12px rgba(21,101,192,0.07);
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .course-card:hover {
+      box-shadow: 0 5px 18px rgba(21,101,192, 0.13);
+      transform: translateY(-4px) scale(1.02);
+    }
+    .course-title {
+      font-weight: bold;
+      color: #1976d2;
+      margin-bottom: 8px;
+      font-size: 1.07em;
+    }
+    .course-desc {
+      color: #4e6b92;
+      font-size: 0.97em;
+    }
+    #contact h2 { color: #1565c0; margin-bottom: 16px; }
+    .contact-form {
+      max-width: 400px;
+      background: #fff;
+      padding: 22px 18px;
+      border-radius: 8px;
+      margin: 0 auto;
+      border: 1px solid #ccdffc;
+      box-shadow: 0 1px 10px rgba(21,101,192, 0.06);
+    }
+    .form-field {
+      margin-bottom: 18px;
+    }
+    .form-field label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: 500;
+      color: #26599f;
+    }
+    .form-field input,
+    .form-field textarea {
+      width: 100%;
+      padding: 9px 7px;
+      border: 1px solid #b3cdf6;
+      border-radius: 5px;
+      font-size: 1em;
+      resize: none;
+      transition: border 0.2s;
+    }
+    .form-field input:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border: 1.7px solid #1976d2;
+    }
+    .submit-btn {
+      width: 100%;
+      background: #1565c0;
+      color: #fff;
+      border: none;
+      padding: 11px 0;
+      font-size: 1em;
+      border-radius: 6px;
+      edge: pointer;
+      transition: background 0.22s, transform 0.1s;
+      font-weight: bold;
+      letter-spacing: 1px;
+      cursor: pointer;
+    }
+    .submit-btn:hover {
+      background: #2980e5;
+      transform: translateY(-1.5px) scale(1.01);
+    }
+    .form-error {
+      color: #d32f2f;
+      font-size: 0.97em;
+      min-height: 18px;
+      margin-bottom: 5px;
+    }
+    @media (max-width: 750px) {
+      header, .container, .contact-form {
+        width: 98%;
+        padding: 0 2vw;
+      }
+      nav ul {
+        gap: 12px;
+      }
+      .course-card {
+        padding: 16px 9px;
+      }
+    }
+    @media (max-width: 500px) {
+      .container {
+        width: 100%;
+        padding: 0;
+      }
+      section {
+        padding: 38px 0 28px 0;
+      }
+      .courses-list {
+        grid-template-columns: 1fr;
+      }
+      .contact-form {
+        padding: 15px 6px;
+      }
+      .school-name {
+        font-size: 1.35rem;
+      }
+      .school-location {
+        font-size: 0.95rem;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 7px;
+        justify-content: flex-start;
+        padding-left: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header Section with navigation and school info -->
+  <header>
+    <div class="container">
+      <div class="school-name">The Divine Public School</div>
+      <div class="school-location">Location: Bikramganj, Rohtas</div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="active-nav">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#courses">Courses</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home">
+    <div class="container">
+      <h2>Welcome to The Divine Public School</h2>
+      <p>
+        Empowering Students for a Bright Future.<br>
+        We believe in holistic growth and excellent education.
+      </p>
+      <img class="banner-img" src="https://images.unsplash.com/photo-1503676382389-4809596d5290?auto=format&fit=crop&w=800&q=80"
+         alt="School Banner">
+      <br>
+      <button class="welcome-btn" id="showWelcomeBtn">Click for a Warm Welcome</button>
+      <div class="welcome-message" id="welcomeMessage"></div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="container">
+      <h2>About Our School</h2>
+      <p>
+        <strong>The Divine Public School</strong> is located in <strong>Bikramganj, Rohtas</strong>. Since its establishment in 1992, our school has nurtured young minds with devotion and care.<br>
+        Our faculty comprises experienced educators who focus on both academic excellence and co-curricular activities.
+      </p>
+      <p>
+        Our mission is to create a dynamic environment where students feel inspired, safe, and motivated to become responsible citizens.
+      </p>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section id="courses">
+    <div class="container">
+      <h2>Our Courses</h2>
+      <div class="courses-list">
+        <div class="course-card">
+          <div class="course-title">Mathematics & Science</div>
+          <div class="course-desc">
+            Foundation to advanced concepts taught in an interactive way. Includes lab sessions, Olympiad training, and activity-based learning.
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-title">Arts & Humanities</div>
+          <div class="course-desc">
+            Courses in literature, history, and social science. Encourages creativity through music, painting, and drama clubs.
+          </div>
+        </div>
+        <div class="course-card">
+          <div class="course-title">Physical Education</div>
+          <div class="course-desc">
+            Sports and fitness activities for all grades. Facilities for football, cricket, basketball, yoga, and athletics.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section with Form -->
+  <section id="contact">
+    <div class="container">
+      <h2>Contact Us</h2>
+      <form class="contact-form" id="contactForm" autocomplete="off" novalidate>
+        <div class="form-field">
+          <label for="name">Name<span style="color: #d32f2f">*</span></label>
+          <input type="text" id="name" name="name" placeholder="Your full name">
+          <div class="form-error" id="nameError"></div>
+        </div>
+        <div class="form-field">
+          <label for="email">Email<span style="color: #d32f2f">*</span></label>
+          <input type="email" id="email" name="email" placeholder="your@email.com">
+          <div class="form-error" id="emailError"></div>
+        </div>
+        <div class="form-field">
+          <label for="message">Message<span style="color: #d32f2f">*</span></label>
+          <textarea id="message" name="message" rows="4" placeholder="Type your message"></textarea>
+          <div class="form-error" id="messageError"></div>
+        </div>
+        <button type="submit" class="submit-btn">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Internal JS for Navigation, Interactivity, and Form Validation -->
+  <script>
+    // Helper function to validate email using regex
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    }
+
+    // Highlight active navigation on scroll
+    document.addEventListener('DOMContentLoaded', function () {
+      const navLinks = document.querySelectorAll('nav ul li a');
+      const sections = document.querySelectorAll('section');
+      window.addEventListener('scroll', function () {
+        let currentSection = '';
+        const scrollPos = window.scrollY + 90;
+        sections.forEach(section => {
+          if (section.offsetTop <= scrollPos) currentSection = section.id;
+        });
+        navLinks.forEach(link => {
+          link.classList.remove('active-nav');
+          if (link.getAttribute('href') === '#' + currentSection) {
+            link.classList.add('active-nav');
+          }
+        });
+      });
+      // Smooth scroll for navigation
+      navLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            window.scrollTo({ top: target.offsetTop - 65, behavior: 'smooth' });
+          }
+        });
+      });
+    });
+
+    // Welcome Button Interactivity
+    document.getElementById('showWelcomeBtn').addEventListener('click', function() {
+      document.getElementById('welcomeMessage').textContent = "Welcome to our school!";
+      setTimeout(function() {
+        document.getElementById('welcomeMessage').textContent = "";
+      }, 3000);
+    });
+
+    // Contact Form Validation
+    document.getElementById('contactForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const messageError = document.getElementById('messageError');
+      nameError.textContent = '';
+      emailError.textContent = '';
+      messageError.textContent = '';
+      let valid = true;
+      if (name === '') {
+        nameError.textContent = 'Please enter your name.';
+        valid = false;
+      }
+      if (email === '') {
+        emailError.textContent = 'Please enter your email.';
+        valid = false;
+      } else if (!isValidEmail(email)) {
+        emailError.textContent = 'Please enter a valid email address.';
+        valid = false;
+      }
+      if (message === '') {
+        messageError.textContent = 'Please enter your message.';
+        valid = false;
+      }
+      if (valid) {
+        alert('Thank you for contacting us, ' + name + '! We have received your message.');
+        document.getElementById('contactForm').reset();
+      }
+    });
+
+    // Accessibility: submit form with Ctrl+Enter or Cmd+Enter in message box
+    document.getElementById('message').addEventListener('keydown', function(e) {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+        document.getElementById('contactForm').dispatchEvent(new Event('submit', {cancelable: true, bubbles: true}));
+      }
+    });
+  </script>
+</body>
+</html>
